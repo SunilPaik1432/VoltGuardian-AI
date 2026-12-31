@@ -1,0 +1,24 @@
+VoltGuardian AI — frontend production verification
+Windows · Node v26.15.0 · Next.js 16.5.3 · 31 Dec 2026 IST
+
+Command in web/    npm run build
+Build script       next build --webpack
+Outcome            Passed. The subsequent start command ran only on exit code 0.
+
+Selected terminal output
+✓ Compiled successfully in 3.2min
+  Finished TypeScript in 101s ...
+✓ Generating static pages using 2 workers (4/4) in 756ms
+  Finalizing page optimization ...
+  Collecting build traces ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+└ ○ /icon.svg
+
+○  (Static)  prerendered as static content
+
+Command in web/    npm start -- --hostname 127.0.0.1 --port 3017
+Smoke check        GET http://127.0.0.1:3017/ returned HTTP 200.
+Scope              Local production compilation and HTTP smoke test only.

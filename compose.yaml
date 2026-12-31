@@ -1,0 +1,72 @@
+name: voltguardian
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      PGCTLTIMEOUT: 300
+      POSTGRES_DB: voltguardian
+      POSTGRES_USER: volt
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set an alphanumeric database password}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "volt", "-d", "voltguardian"]
+      start_period: 300s
+      interval: 5s
+      timeout: 4s
+      retries: 12
+  redis:
+    image: redis:7.2-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 4s
+      retries: 12
+  api:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8017:8000"
+    environment:
+      DATABASE_URL: postgresql+psycopg://volt:${POSTGRES_PASSWORD}@db:5432/voltguardian
+      REDIS_URL: redis://redis:6379/0
+      JWT_SECRET: ${JWT_SECRET:?Set a random signing key}
+      DEMO_PASSWORD: ${DEMO_PASSWORD:?Set a demo password}
+      ORIGINS: ${ORIGINS:-http://localhost:3017,http://127.0.0.1:3017}
+      OLLAMA_URL: ${OLLAMA_URL:-http://ollama:11434}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-}
+  web:
+    build:
+      context: ./web
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-}
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3017:3000"
+    depends_on:
+      api:
+        condition: service_healthy
+  ollama:
+    profiles: ["ollama"]
+    image: ollama/ollama:0.6.8
+    volumes:
+      - models:/root/.ollama
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+volumes:
+  pgdata:
+  redisdata:
+  models:

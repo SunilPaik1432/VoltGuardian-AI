@@ -1,0 +1,122 @@
+{
+  "id": 7,
+  "station_id": 3,
+  "diagnosis": {
+    "fault": "overheating",
+    "confidence": 98,
+    "evidence": [
+      "Temperature 74 °C exceeds 54 °C",
+      "Output 0 kW"
+    ],
+    "source": "Rules",
+    "checks": [
+      "Acknowledge the thermal alert remotely.",
+      "Stay clear of the equipment. Escalate to the duty technician."
+    ],
+    "critical": true,
+    "routes": [
+      {
+        "id": 9,
+        "name": "Swargate",
+        "km": 5.66,
+        "batteries": 8
+      },
+      {
+        "id": 5,
+        "name": "Baner",
+        "km": 6.44,
+        "batteries": 7
+      },
+      {
+        "id": 7,
+        "name": "Pune Camp",
+        "km": 7.72,
+        "batteries": 12
+      }
+    ]
+  },
+  "status": "closed",
+  "created": "2026-12-31T01:41:07.101143+05:30",
+  "due": "2026-12-31T02:11:07.101143+05:30",
+  "closed": "2026-12-31T01:41:07.987056+05:30",
+  "samples": [
+    {
+      "voltage": 230,
+      "charger_kw": 7.2,
+      "battery_amps": 24,
+      "temperature": 32,
+      "connected": true
+    },
+    {
+      "voltage": 230,
+      "charger_kw": 7.2,
+      "battery_amps": 24,
+      "temperature": 32,
+      "connected": true
+    }
+  ],
+  "checked": true,
+  "technician": "tech1",
+  "evidence": "Simulated service inspection completed",
+  "sampled_at": "2026-12-31T01:41:07.980371+05:30",
+  "downtime_seconds": 0,
+  "breached": false,
+  "events": [
+    {
+      "seq": 35,
+      "incident": 7,
+      "actor": "partner",
+      "message": "Overheating reported · station isolated from routing · technician requested",
+      "at": "2026-12-31T01:41:07.101143+05:30"
+    },
+    {
+      "seq": 36,
+      "incident": 7,
+      "actor": "partner",
+      "message": "Approved safety checklist acknowledged",
+      "at": "2026-12-31T01:41:07.311887+05:30"
+    },
+    {
+      "seq": 37,
+      "incident": 7,
+      "actor": "admin",
+      "message": "Dispatch approved · assigned to tech1",
+      "at": "2026-12-31T01:41:07.330452+05:30"
+    },
+    {
+      "seq": 38,
+      "incident": 7,
+      "actor": "tech1",
+      "message": "Repair started",
+      "at": "2026-12-31T01:41:07.351997+05:30"
+    },
+    {
+      "seq": 39,
+      "incident": 7,
+      "actor": "tech1",
+      "message": "Repair evidence recorded",
+      "at": "2026-12-31T01:41:07.539238+05:30"
+    },
+    {
+      "seq": 40,
+      "incident": 7,
+      "actor": "tech1",
+      "message": "Telemetry · healthy · repaired",
+      "at": "2026-12-31T01:41:07.780955+05:30"
+    },
+    {
+      "seq": 41,
+      "incident": 7,
+      "actor": "tech1",
+      "message": "Telemetry · healthy · verified",
+      "at": "2026-12-31T01:41:07.980371+05:30"
+    },
+    {
+      "seq": 42,
+      "incident": 7,
+      "actor": "admin",
+      "message": "Return to service approved · incident closed",
+      "at": "2026-12-31T01:41:07.987056+05:30"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+PostgreSQL connected on port 5444
+Redis assertions disabled for standalone PostgreSQL run
+charger: incident 3 closed, 8 persisted events, early closure and admin evidence blocked
+battery: incident 4 closed, 8 persisted events, early closure and admin evidence blocked
+connectivity: incident 5 closed, 8 persisted events, early closure and admin evidence blocked
+power: incident 6 closed, 8 persisted events, early closure and admin evidence blocked
+overheating: incident 7 closed, 8 persisted events, early closure and admin evidence blocked
+Append-only statement trigger confirmed

@@ -1,0 +1,30 @@
+Docker Compose v5.8.1 | Windows host | 2026-12-31 IST
+
+PASS  docker compose --profile ollama config -q
+PASS  docker compose -f compose.yaml -f compose.dev.yaml config -q
+PASS  Redis 7.2 container answered PING via 127.0.0.1:6389.
+
+Initial db + redis launch exceeded the PostgreSQL health deadline. PostgreSQL
+logged a slow first-start checkpoint, automatic restart and directory sync.
+The checked-in configuration adds a 300s startup window, raises PGCTLTIMEOUT
+and checks TCP readiness. No cold restart with these changes was attempted.
+
+INCOMPLETE  docker compose --progress plain build api web
+Stopped this build to relieve host disk contention. Neither application
+image was verified. Selected lines from the build log follow.
+
+#10 [api internal] load build context
+#10 transferring context: 25.74kB 206.6s done
+#10 DONE 232.2s
+#15 [api 3/6] COPY requirements.txt .
+failed to execute bake: exit status 0xffffffff
+
+FOLLOW-UP  Database and Redis recovered on a later Compose startup.
+PASS  Native API using Compose PostgreSQL 16 and Redis 7.2 completed all
+five scenarios, confirmed rate counters and rejected audit deletes.
+See services.txt. This result covers the data services only.
+
+SECOND BUILD ATTEMPT  The API dependency installation and web npm ci
+stages did not complete. The build was stopped after more than 25 minutes
+without build output. No API or web image success is claimed. Use the native
+Windows instructions in README.md or open the two standalone HTML files.

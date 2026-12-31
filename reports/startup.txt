@@ -1,0 +1,10 @@
+Extracted Start-Local.cmd with fresh .env and SQLite database. Reused Python environment, Node modules and Next production build on D:.
+HTTP 200 http://127.0.0.1:3017
+HTTP 200 http://127.0.0.1:8017/health
+HTTP 200 http://127.0.0.1:8017/docs
+HTTP 200 http://127.0.0.1:8017/openapi.json
+PASS admin signed in as admin and read the seeded fleet
+PASS partner signed in as partner and read the seeded fleet
+PASS tech1 signed in as technician and read the seeded fleet
+PASS tech2 signed in as technician and read the seeded fleet
+PASS driver signed in as driver and read the seeded fleet

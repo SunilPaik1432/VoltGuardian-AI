@@ -1,0 +1,8 @@
+﻿
+Running 3 tests using 1 worker
+
+  ok 1 e2e\recovery.spec.ts:67:1 › partner reports a fault, admin dispatches, technician proves recovery and admin closes (1.9m)
+  ok 2 e2e\recovery.spec.ts:160:1 › driver can inspect live alternatives on mobile without dispatch controls (569ms)
+  ok 3 e2e\recovery.spec.ts:184:1 › failed authentication stays on the login screen (667ms)
+
+  3 passed (3.6m)

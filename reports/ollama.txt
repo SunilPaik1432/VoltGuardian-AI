@@ -1,0 +1,16 @@
+Local generation verified: qwen2.5:3b
+charger Rules (fallback)
+power Rules (fallback)
+battery Rules + Ollama
+connectivity Rules + Ollama
+overheating Rules + Ollama
+3/5 reviewer labels corroborated the simulated diagnosis
+
+Second pass
+Local generation verified: qwen2.5:3b
+charger Rules (fallback)
+power Rules + Ollama
+battery Rules + Ollama
+connectivity Rules + Ollama
+overheating Rules + Ollama
+4/5 reviewer labels corroborated the simulated diagnosis
